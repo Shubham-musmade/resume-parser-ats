@@ -1,0 +1,55 @@
+Python
+Java
+C++
+C
+JavaScript
+TypeScript
+React
+Next.js
+Vue
+Angular
+Node.js
+Express
+Django
+Flask
+FastAPI
+Spring Boot
+Spring
+Docker
+Kubernetes
+AWS
+Azure
+GCP
+Redis
+MongoDB
+PostgreSQL
+MySQL
+SQLite
+Oracle
+Git
+GitHub
+Linux
+TensorFlow
+PyTorch
+Pandas
+NumPy
+Scikit-learn
+OpenCV
+NLP
+Machine Learning
+Deep Learning
+REST API
+GraphQL
+HTML
+CSS
+Bootstrap
+Tailwind CSS
+Firebase
+Supabase
+Appwrite
+Postman
+Jenkins
+CI/CD
+RabbitMQ
+Kafka
+WebSocket

@@ -1,0 +1,38 @@
+# Virtual environments
+env/
+venv/
+.venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Uploaded resumes (runtime temp files)
+uploads/
+
+# Flask
+instance/
+.webassets-cache
+
+# Environment / secrets
+.env
+*.local
+
+# Hugging Face / model cache
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

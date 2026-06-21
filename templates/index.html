@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Resume — Resume Parser{% endblock %}
+
+{% block styles %}
+    .dropzone {
+        border: 2px dashed var(--border);
+        border-radius: 14px;
+        padding: 48px 24px;
+        text-align: center;
+        transition: border-color .2s, background .2s;
+        cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: var(--chip); }
+    .dropzone .icon { font-size: 46px; }
+    .dropzone h3 { margin: 14px 0 6px; font-size: 18px; }
+    .dropzone p { color: var(--muted); font-size: 14px; }
+    .filename {
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--accent-dark);
+        font-weight: 600;
+        word-break: break-all;
+    }
+    input[type="file"] { display: none; }
+
+    .btn {
+        display: inline-block;
+        width: 100%;
+        margin-top: 22px;
+        padding: 14px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+    .hint {
+        text-align: center;
+        margin-top: 16px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+    .loading { display: none; }
+    .loading.active { display: block; }
+    form.submitting .dropzone, form.submitting .btn { opacity: .5; pointer-events: none; }
+
+    .jd-field { margin-top: 22px; }
+    .jd-field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+    }
+    .jd-field .sub { font-weight: 400; color: var(--muted); font-size: 12px; }
+    .jd-field textarea {
+        width: 100%;
+        min-height: 110px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+    }
+    .jd-field textarea:focus { outline: none; border-color: var(--accent); }
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form id="upload-form" action="{{ url_for('parse') }}" method="post" enctype="multipart/form-data">
+
+        <label class="dropzone" id="dropzone" for="resume">
+            <div class="icon">⬆️</div>
+            <h3>Drag &amp; drop your resume here</h3>
+            <p>or click to browse — PDF or DOCX, up to 10&nbsp;MB</p>
+            <div class="filename" id="filename"></div>
+        </label>
+
+        <input type="file" name="resume" id="resume" accept=".pdf,.docx" required>
+
+        <div class="jd-field">
+            <label for="job_description">
+                Job Description <span class="sub">— optional, paste it to get a keyword-match ATS score</span>
+            </label>
+            <textarea name="job_description" id="job_description"
+                placeholder="Paste the job description here to see how well the resume matches the role…"></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="submit-btn">Parse &amp; Score Resume</button>
+
+        <div class="hint loading" id="loading">⏳ Parsing… this can take a few seconds.</div>
+    </form>
+</div>
+
+<script>
+    const dropzone = document.getElementById("dropzone");
+    const input = document.getElementById("resume");
+    const filename = document.getElementById("filename");
+    const form = document.getElementById("upload-form");
+    const loading = document.getElementById("loading");
+
+    function showName() {
+        if (input.files.length) {
+            filename.textContent = "✓ " + input.files[0].name;
+        }
+    }
+
+    input.addEventListener("change", showName);
+
+    ["dragenter", "dragover"].forEach(evt =>
+        dropzone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropzone.classList.add("dragover");
+        })
+    );
+
+    ["dragleave", "drop"].forEach(evt =>
+        dropzone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropzone.classList.remove("dragover");
+        })
+    );
+
+    dropzone.addEventListener("drop", e => {
+        if (e.dataTransfer.files.length) {
+            input.files = e.dataTransfer.files;
+            showName();
+        }
+    });
+
+    form.addEventListener("submit", () => {
+        if (input.files.length) {
+            form.classList.add("submitting");
+            loading.classList.add("active");
+        }
+    });
+</script>
+{% endblock %}
