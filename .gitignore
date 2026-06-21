@@ -36,3 +36,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Personal resume used only for local testing (keep private)
+sample_resume.pdf

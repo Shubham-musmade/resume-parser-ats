@@ -74,8 +74,8 @@ The result is graded **Excellent (80+) · Good (60+) · Fair (40+) · Needs work
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/Shubham-musmade/smart-resume-parser.git
-cd smart-resume-parser
+git clone https://github.com/Shubham-musmade/resume-parser-ats.git
+cd resume-parser-ats
 ```
 
 ### 2. Create a virtual environment & install dependencies
@@ -117,7 +117,6 @@ python main.py
 ├── main.py               # Resume parsing + ATS scoring logic
 ├── skills.txt            # Skills database for keyword matching
 ├── requirements.txt      # Python dependencies
-├── sample_resume.pdf     # Example resume for quick testing
 └── templates/
     ├── base.html         # Shared layout & styling
     ├── index.html        # Upload page (drag-drop + JD box)
